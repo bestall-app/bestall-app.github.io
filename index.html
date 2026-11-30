@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BestAll • Grup Daveti</title>
+  <style>
+    :root {
+      --bg: #0B1020;
+      --card: #131B31;
+      --border: #263252;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --coral: #FF5C77;
+      --amber: #FF9A62;
+      --emerald: #10B981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #1D2850 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255, 92, 119, 0.14);
+      border: 1px solid rgba(255, 92, 119, 0.35);
+      color: #FF8FA3;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      letter-spacing: 0.4px;
+    }
+    h1 {
+      font-size: 24px;
+      margin-bottom: 8px;
+      letter-spacing: -0.3px;
+    }
+    p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+      margin-bottom: 20px;
+    }
+    .btn-primary {
+      display: block;
+      width: 100%;
+      padding: 15px 18px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(90deg, var(--coral), var(--amber));
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+    .btn-secondary {
+      display: block;
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 16px;
+      background: rgba(148, 163, 184, 0.1);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+    .code-box {
+      background: #0A0F1E;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: var(--muted);
+      word-break: break-all;
+      text-align: left;
+      max-height: 76px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .status {
+      font-size: 12px;
+      color: var(--emerald);
+      min-height: 18px;
+      margin-top: 6px;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge" id="badgeText">BestAll • AES-256 Şifreli</div>
+    <h1 id="titleText">BestAll Grup Bağlantısı</h1>
+    <p id="descText">
+      Uygulamayı açarak tek tıkla gruba katılabilir veya üye onayını tamamlayabilirsin.
+      Şifreleme anahtarı yalnızca cihazında işlenir.
+    </p>
+
+    <div id="codeBox" class="code-box hidden"></div>
+
+    <a id="openAppBtn" class="btn-primary hidden" href="#">BestAll Uygulamasında Aç</a>
+    <button id="copyBtn" class="btn-secondary hidden" type="button">📋 Kodu Kopyala</button>
+    <a id="playStoreBtn" class="btn-secondary" href="https://play.google.com/store/apps/details?id=com.bestall.app">
+      Google Play'den İndir
+    </a>
+    <div id="statusText" class="status"></div>
+  </div>
+
+  <script>
+    (function () {
+      var rawHash = (window.location.hash || "").replace(/^#/, "").trim();
+      var packet = "";
+      try {
+        packet = decodeURIComponent(rawHash);
+      } catch (e) {
+        packet = rawHash;
+      }
+
+      var titleEl = document.getElementById("titleText");
+      var descEl = document.getElementById("descText");
+      var badgeEl = document.getElementById("badgeText");
+      var codeBox = document.getElementById("codeBox");
+      var openAppBtn = document.getElementById("openAppBtn");
+      var copyBtn = document.getElementById("copyBtn");
+      var statusText = document.getElementById("statusText");
+
+      if (!packet) {
+        titleEl.textContent = "BestAll";
+        descEl.textContent = "Çevrimdışı öncelikli alışkanlık ve grup takip uygulaması.";
+        return;
+      }
+
+      if (packet.indexOf("BESTALL-D1:") === 0 || packet.indexOf("BESTALL-INV1:") === 0) {
+        badgeEl.textContent = "🏆 GRUP DAVETİ";
+        titleEl.textContent = "Bir BestAll Grubuna Davet Edildin!";
+        descEl.textContent = "Aşağıdaki butona dokunarak BestAll uygulamasını aç ve tek tıkla gruba katıl.";
+      } else if (packet.indexOf("BESTALL-J2:") === 0 || packet.indexOf("BESTALL-JOIN1:") === 0) {
+        badgeEl.textContent = "✅ ÜYE ONAYI";
+        titleEl.textContent = "Arkadaşın Gruba Katılmak İstiyor";
+        descEl.textContent = "BestAll uygulamasını açarak arkadaşını tek tıkla onaylayıp Drive listene ekleyebilirsin.";
+      } else if (packet.indexOf("BESTALL-SYNC1:") === 0) {
+        badgeEl.textContent = "📊 İLERLEME PAKETİ";
+        titleEl.textContent = "Arkadaş İlerleme Paketi";
+        descEl.textContent = "BestAll uygulamasını açarak arkadaşının güncel skorlarını içe aktar.";
+      }
+
+      codeBox.textContent = packet;
+      codeBox.classList.remove("hidden");
+
+      var encoded = encodeURIComponent(packet);
+      var schemeUrl = "bestall://group?p=" + encoded;
+      var intentUrl =
+        "intent://group?p=" + encoded +
+        "#Intent;scheme=bestall;package=com.bestall.app;end";
+
+      var isAndroid = /Android/i.test(navigator.userAgent || "");
+      openAppBtn.href = isAndroid ? intentUrl : schemeUrl;
+      openAppBtn.classList.remove("hidden");
+      copyBtn.classList.remove("hidden");
+
+      copyBtn.addEventListener("click", function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(packet).then(function () {
+            statusText.textContent = "Kod panoya kopyalandı!";
+          });
+        } else {
+          var ta = document.createElement("textarea");
+          ta.value = packet;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          statusText.textContent = "Kod panoya kopyalandı!";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
