@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.bestall.app",
+      "sha256_cert_fingerprints": [
+        "89:4F:65:FA:AB:53:67:97:75:5B:97:72:5A:CB:A4:B0:BE:4C:0A:2E:44:85:CC:07:87:99:F1:30:67:AD:28:BC"
+      ]
+    }
+  }
+]
