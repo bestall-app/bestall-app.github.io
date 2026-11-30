@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms of Use — BestAll - Habit and Routine</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --surface: #171a21;
+      --surface-alt: #1e232d;
+      --border: #2a3140;
+      --text: #f3f5f8;
+      --muted: #9aa4b5;
+      --accent: #ff6b57;
+      --accent-soft: rgba(255, 107, 87, 0.14);
+      --warn: #f59e0b;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f7f6f3;
+        --surface: #ffffff;
+        --surface-alt: #f0eee9;
+        --border: #e3dfd7;
+        --text: #181a1f;
+        --muted: #5a6372;
+        --accent: #e85542;
+        --accent-soft: rgba(232, 85, 66, 0.10);
+        --warn: #d97706;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .lang-switch {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 4px;
+      gap: 4px;
+    }
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.8rem;
+      line-height: 1.25;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 22px;
+    }
+    .warning-box {
+      background: var(--surface-alt);
+      border-left: 4px solid var(--warn);
+      padding: 14px 16px;
+      border-radius: 10px;
+      margin: 18px 0 24px;
+      font-size: 0.95rem;
+    }
+    h2 {
+      margin: 26px 0 10px;
+      font-size: 1.15rem;
+      color: var(--accent);
+    }
+    p, li {
+      color: var(--text);
+      font-size: 0.96rem;
+    }
+    ul {
+      padding-left: 20px;
+      margin: 8px 0 14px;
+    }
+    li { margin-bottom: 6px; }
+    code {
+      background: var(--surface-alt);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.88em;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .hidden { display: none; }
+    .footer {
+      margin-top: 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div class="brand">
+        <span>BestAll</span>
+        <span class="badge">Kesk Software</span>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button id="btn-en" class="lang-btn active" onclick="setLang('en')">English</button>
+        <button id="btn-tr" class="lang-btn" onclick="setLang('tr')">Türkçe</button>
+      </div>
+    </div>
+
+    <!-- ENGLISH -->
+    <main id="content-en" class="card">
+      <h1>Terms of Use</h1>
+      <div class="meta">
+        Application: <strong>BestAll - Habit and Routine</strong> (<code>com.bestall.app</code>)<br />
+        Developer: <strong>Kesk Software</strong> &bull; Effective Date: November 30, 2026
+      </div>
+
+      <div class="warning-box">
+        <strong>Medical &amp; Health Disclaimer:</strong> BestAll is a personal organization and habit-tracking tool only. It is not a medical device and does not provide medical advice, diagnosis, or treatment. Always consult a qualified healthcare professional regarding medications, dosages, or health decisions, and do not rely solely on device alarms for critical medical doses.
+      </div>
+
+      <h2>1. Acceptance of Terms</h2>
+      <p>By downloading or using BestAll, you agree to these Terms of Use and our <a href="privacy-policy.html">Privacy Policy</a>.</p>
+
+      <h2>2. License &amp; Permitted Use</h2>
+      <p>Kesk Software grants you a personal, non-exclusive, non-transferable, revocable license to use BestAll for personal habit, routine, and friendly group challenge tracking. You agree not to reverse engineer, redistribute, or attempt to bypass billing protections.</p>
+
+      <h2>3. Free Tier &amp; BestAll Pro Purchases</h2>
+      <ul>
+        <li>The free tier includes core habit tracking with limits (1 profile, up to 5 habits, 1 group, 7-day history charts, local JSON backup, and banner ads).</li>
+        <li>BestAll Pro (Monthly, Yearly, or Lifetime) unlocks unlimited profiles, habits, groups, 14/30-day charts, Google Drive backup, and ad-free usage.</li>
+        <li>Subscriptions automatically renew unless canceled at least 24 hours before the end of the current period through your Google Play Store or Apple App Store account settings.</li>
+        <li>Refunds and billing disputes are governed by the policies of Google Play or the Apple App Store.</li>
+      </ul>
+
+      <h2>4. Local Data, Backups &amp; Friend Groups</h2>
+      <p>Because BestAll operates without developer servers, Kesk Software cannot recover lost local data, deleted Google Drive files, or lost group invite keys. You are solely responsible for maintaining backups of your data and sharing group invite codes only with people you trust.</p>
+
+      <h2>5. Limitation of Liability</h2>
+      <p>To the maximum extent permitted by applicable law, BestAll is provided "as is" without warranties of any kind. Kesk Software shall not be liable for missed reminders (due to battery optimization, OS restrictions, or device power-off), data loss, or damages arising from your use of the app.</p>
+
+      <h2>6. Contact</h2>
+      <p>For support or legal inquiries, contact Kesk Software at: <a href="mailto:[YOUR_SUPPORT_EMAIL]">[YOUR_SUPPORT_EMAIL]</a></p>
+    </main>
+
+    <!-- TURKISH -->
+    <main id="content-tr" class="card hidden">
+      <h1>Kullanım Koşulları</h1>
+      <div class="meta">
+        Uygulama: <strong>BestAll - Habit and Routine</strong> (<code>com.bestall.app</code>)<br />
+        Geliştirici: <strong>Kesk Software</strong> &bull; Yürürlük Tarihi: 30 Kasım 2026
+      </div>
+
+      <div class="warning-box">
+        <strong>Tıbbi Uyarı:</strong> BestAll yalnızca kişisel düzen ve alışkanlık takibi amacıyla geliştirilmiş bir yardımcı araçtır; tıbbi cihaz değildir ve tıbbi tavsiye, tanı veya tedavi sunmaz. İlaç kullanımı, doz ayarlaması veya sağlık kararları için mutlaka doktorunuza danışın ve kritik ilaç saatleri için yalnızca telefon bildirimlerine bağlı kalmayın.
+      </div>
+
+      <h2>1. Koşulların Kabulü</h2>
+      <p>BestAll uygulamasını indirerek veya kullanarak işbu Kullanım Koşullarını ve <a href="privacy-policy.html">Gizlilik Politikamızı</a> kabul etmiş olursunuz.</p>
+
+      <h2>2. Lisans ve Kullanım Kapsamı</h2>
+      <p>Kesk Software, BestAll'ı kişisel alışkanlık, rutin ve arkadaş grubu etkinlikleri takibi için kişisel, münhasır olmayan, devredilemez ve geri alınabilir bir lisansla kullanmanıza izin verir. Uygulamayı tersine mühendisliğe tabi tutmamayı, yeniden dağıtmamayı veya satın alma kontrollerini aşmaya çalışmamayı kabul edersiniz.</p>
+
+      <h2>3. Ücretsiz Sürüm ve BestAll Pro Satın Alımları</h2>
+      <ul>
+        <li>Ücretsiz sürüm temel takibi sınırlar dahilinde sunar (1 profil, toplam 5 alışkanlık, 1 grup, 7 günlük grafikler, yerel JSON yedekleme ve alt banner reklam).</li>
+        <li>BestAll Pro (Aylık, Yıllık veya Ömür Boyu), sınırsız profil, alışkanlık, grup, 14/30 günlük grafikler, Google Drive yedekleme ve reklamsız deneyim sunar.</li>
+        <li>Abonelikler, cari dönem bitiminden en az 24 saat önce Google Play Store veya Apple App Store hesap ayarlarından iptal edilmedikçe otomatik olarak yenilenir.</li>
+        <li>İade ve faturalandırma süreçleri ilgili mağazanın (Google Play / App Store) kurallarına tabidir.</li>
+      </ul>
+
+      <h2>4. Yerel Veriler, Yedekler ve Gruplar</h2>
+      <p>BestAll geliştirici sunucusu kullanmadığı için Kesk Software cihazınızdan silinen verileri, kaldırılan Google Drive dosyalarını veya kaybedilen grup şifre/davet kodlarını kurtaramaz. Yedeklerinizi saklamak ve grup davet kodlarını yalnızca güvendiğiniz kişilerle paylaşmak sizin sorumluluğunuzdadır.</p>
+
+      <h2>5. Sorumluluğun Sınırlandırılması</h2>
+      <p>Yürürlükteki yasaların izin verdiği azami ölçüde BestAll "olduğu gibi" sunulmaktadır. Kesk Software; cihaz pil kısıtlamaları, işletim sistemi izinleri veya cihazın kapalı olması nedeniyle kaçırılan hatırlatıcılardan ya da veri kayıplarından sorumlu tutulamaz.</p>
+
+      <h2>6. İletişim</h2>
+      <p>Destek veya hukuki bildirimler için: <a href="mailto:[YOUR_SUPPORT_EMAIL]">[YOUR_SUPPORT_EMAIL]</a></p>
+    </main>
+
+    <div class="footer">
+      &copy; 2026 Kesk Software &bull; BestAll - Habit and Routine &bull; <a href="privacy-policy.html">Privacy Policy / Gizlilik Politikası</a>
+    </div>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      document.getElementById('content-en').classList.toggle('hidden', lang !== 'en');
+      document.getElementById('content-tr').classList.toggle('hidden', lang !== 'tr');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.getElementById('btn-tr').classList.toggle('active', lang === 'tr');
+    }
+  </script>
+</body>
+</html>
