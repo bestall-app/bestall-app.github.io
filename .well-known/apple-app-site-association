@@ -1,0 +1,27 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "ART3V6N95Q.com.bestall.app"
+        ],
+        "components": [
+          {
+            "/": "/privacy-policy.html",
+            "exclude": true
+          },
+          {
+            "/": "/terms-of-use.html",
+            "exclude": true
+          },
+          {
+            "/": "/"
+          },
+          {
+            "/": "/index.html"
+          }
+        ]
+      }
+    ]
+  }
+}
